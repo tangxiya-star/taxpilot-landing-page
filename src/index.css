@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-ink: #0D0D0D;
+  --color-emerald: #22C55E;
+  --color-newsprint: #E3DFD5;
+  
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+}
+
+@layer base {
+  body {
+    @apply bg-newsprint text-ink font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-display font-bold tracking-[-0.03em] leading-[0.9];
+  }
+}
+
+@layer components {
+  .technical-label {
+    @apply font-mono text-[10px] uppercase tracking-widest opacity-40;
+  }
+
+  .grid-cell {
+    @apply p-8;
+  }
+
+  .pill-container {
+    @apply rounded-full overflow-hidden;
+  }
+
+  .card-rounded {
+    @apply rounded-3xl border border-black/5 bg-white shadow-sm;
+  }
+}
+
+/* Custom scrollbar to match the theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-newsprint);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink);
+}
+
